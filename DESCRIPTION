@@ -15,19 +15,18 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
-    bench,
     quarto,
-    Rarr,
-    reticulate,
     rmarkdown,
-    testthat (>= 3.0.0),
-    withr
+    testthat (>= 3.0.0)
 VignetteBuilder: quarto
 Config/testthat/edition: 3
 URL: https://hugogruson.fr/grumpy/, https://github.com/Bisaloo/grumpy
 BugReports: https://github.com/Bisaloo/grumpy/issues
 Config/Needs/website:
-    Huber-group-EMBL/Rarr
+    bench,
+    Huber-group-EMBL/Rarr,
+    reticulate,
+    withr
 Config/roxygen2/version: 8.1.1
 Depends: 
     R (>= 4.2.0)
