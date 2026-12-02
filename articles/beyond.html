@@ -142,8 +142,8 @@
 <pre><code># A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 grumpy       1.43ms    4.7ms      259.    7.76MB     72.9
-2 zarr         4.34ms   4.47ms      223.     4.3MB     19.4</code></pre>
+1 grumpy       1.31ms   4.16ms      295.    7.76MB     83.3
+2 zarr         3.44ms   3.54ms      281.     4.3MB     24.4</code></pre>
 </div>
 </div>
 <p>There is a small time penalty for reading the Zarr file, since the various chunks need to be read and concatenated together, but the memory footprint is much smaller, and the Zarr file is much smaller on disk. This is particularly important for large datasets that do not fit into memory, as it allows for out-of-core processing of the data.</p>
