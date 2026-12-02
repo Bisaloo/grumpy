@@ -19,15 +19,17 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {os: macos-latest,   r: 'release'}
-          - {os: windows-latest, r: 'release'}
-          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,   r: 'release'}
-          - {os: ubuntu-latest,   r: 'oldrel-1'}
+          - {os: macos-latest,   r: 'release', depends_only: FALSE}
+          - {os: windows-latest, r: 'release', depends_only: FALSE}
+          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release', depends_only: FALSE}
+          - {os: ubuntu-latest,   r: 'release', depends_only: FALSE}
+          - {os: ubuntu-latest,   r: 'release', depends_only: TRUE}
+          - {os: ubuntu-latest,   r: 'oldrel-1', depends_only: FALSE}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      _R_CHECK_DEPENDS_ONLY_: ${{ matrix.config.depends_only }}
 
     steps:
       - uses: actions/checkout@v4
