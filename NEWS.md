@@ -21,6 +21,9 @@
   rOpenSci review.
 * Unsafe, and potentially malicious, strings in header are no longer parser.
   Thanks to a report from Rohit Goswami as part of the rOpenSci review.
+* C-order arrays (the default in NumPy) as now properly transposed before 
+  returning. Thanks to a report from Rohit Goswami as part of the rOpenSci
+  review.
 
 # grumpy 0.2.0
 
