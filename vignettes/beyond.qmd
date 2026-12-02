@@ -64,10 +64,10 @@ np$save(f_npy, x)
 ```
 
 ```{r, eval = requireNamespace("Rarr", quietly = TRUE)}
-microbenchmark::microbenchmark(
+bench::mark(
   grumpy = read_npy(f_npy),
   zarr = read_zarr_array(f_zarr),
-  times = 50L
+  iterations = 50L
 )
 ```
 

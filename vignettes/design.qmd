@@ -40,26 +40,26 @@ There is currently no dependency, and no new dependency should be added unless i
   x <- np$random$rand(1000L, 1000L)
   np$save(f, x)
 
-  microbenchmark::microbenchmark(
+  bench::mark(
     reticulate = {
       x <- np$load(f)
     },
     grumpy = {
       x <- grumpy::read_npy(f)
     },
-    times = 1e3
+    iterations = 1e3
   )
 
   ## On platform that support it, lazy reading offers even better performance for large files
   if (Sys.info()[["sysname"]] %in% c("Linux", "Darwin")) {
-    microbenchmark::microbenchmark(
+    bench::mark(
       reticulate = {
         x <- np$load(f)
       },
       grumpy = {
         x <- grumpy::read_npy(f, lazy = TRUE)
       },
-      times = 1e3
+      iterations = 1e3
     )
   }
   ```
