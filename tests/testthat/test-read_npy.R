@@ -289,12 +289,16 @@ test_that("higher-dimension arrays work", {
   system.file("extdata", "test_2d.npy", package = "grumpy") |>
     read_npy() |>
     expect_no_condition() |>
-    expect_identical(array(0L:11L, dim = c(3L, 4L)))
+    expect_identical(matrix(0L:11L, nrow = 3L, ncol = 4L, byrow = TRUE))
 
   system.file("extdata", "test_3d.npy", package = "grumpy") |>
     read_npy() |>
     expect_no_condition() |>
-    expect_identical(array(0L:23L, dim = c(2L, 3L, 4L)))
+    expect_identical(
+      aperm(
+        array(0:24, dim = rev(2:4))
+      )
+    )
 })
 
 test_that("fortran order arrays work", {

@@ -4,7 +4,7 @@
 \alias{convert_bytes_to_array}
 \title{Convert raw bytes to an R array based on the specified data type information}
 \usage{
-convert_bytes_to_array(bytes, what, shape, size, endian)
+convert_bytes_to_array(bytes, what, shape, size, endian, order = "F")
 }
 \arguments{
 \item{bytes}{A raw vector containing the bytes to convert}
@@ -19,6 +19,9 @@ specified type}
 
 \item{endian}{The endianness of the data (\code{"little"}, \code{"big"}, or \code{NA} for
 single-byte types)}
+
+\item{order}{The memory layout order of the array (\code{"C"} for row-major,
+\code{"F"} for column-major)}
 }
 \value{
 An R array containing the converted data, with the specified shape

@@ -136,7 +136,8 @@ read_npy <- function(file, lazy = FALSE, ...) {
     what = header$base_type,
     shape = header$shape,
     size = header$nbytes,
-    endian = header$endian
+    endian = header$endian,
+    order = if (header$fortran_order) "F" else "C"
   )
 }
 
@@ -283,6 +284,8 @@ parse_npy_datatype <- function(descr) {
 #'   specified type
 #' @param endian The endianness of the data (`"little"`, `"big"`, or `NA` for
 #'   single-byte types)
+#' @param order The memory layout order of the array (`"C"` for row-major,
+#'   `"F"` for column-major)
 #'
 #' @returns An R array containing the converted data, with the specified shape
 #'    and data type.
@@ -305,7 +308,16 @@ parse_npy_datatype <- function(descr) {
 #' is.array(y)
 #' storage.mode(y)
 #'
-convert_bytes_to_array <- function(bytes, what, shape, size, endian) {
+convert_bytes_to_array <- function(
+  bytes,
+  what,
+  shape,
+  size,
+  endian,
+  # default order = "F" doesn't matter here since we'll also pass a value but
+  # it allows backwards compatibility in Rarr.
+  order = "F"
+) {
   if (length(what) > 1L) {
     # structured datatype
     record_size <- sum(size)
@@ -361,6 +373,10 @@ convert_bytes_to_array <- function(bytes, what, shape, size, endian) {
       (seq_along(bytes) - 1L) %/% size * size
     bytes <- bytes[ind]
   }
+
+  if (order == "C") {
+    shape <- rev(shape)
+  }
   res <- .Call(
     C_type_convert,
     bytes,
@@ -370,6 +386,9 @@ convert_bytes_to_array <- function(bytes, what, shape, size, endian) {
     endian,
     PACKAGE = "grumpy"
   )
+  if (order == "C") {
+    res <- aperm(res)
+  }
 
   return(res)
 }
