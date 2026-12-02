@@ -107,9 +107,9 @@ microbenchmark::microbenchmark(
 ```
 
     Unit: milliseconds
-       expr      min       lq     mean   median       uq      max neval
-     grumpy 1.322834 1.464415 3.563076 4.043346 4.344794 8.951256    50
-       zarr 2.131186 2.688633 3.374254 3.539462 3.730561 7.150591    50
+       expr      min       lq     mean   median       uq       max neval
+     grumpy 1.663707 1.798266 3.286392 1.906386 4.847626 10.197536    50
+       zarr 2.727504 2.884425 3.528459 3.140165 3.565665  6.970633    50
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory
