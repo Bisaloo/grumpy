@@ -314,8 +314,8 @@ convert_bytes_to_array <- function(
   shape,
   size,
   endian,
-  # default order = "F" doesn't matter here since we'll also pass a value but
-  # it allows backwards compatibility in Rarr.
+  # default order = "F" doesn't matter for grumpy since we'll always pass a value
+  # but it allows backwards compatibility in Rarr.
   order = "F"
 ) {
   if (length(what) > 1L) {
