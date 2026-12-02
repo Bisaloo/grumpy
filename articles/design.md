@@ -75,8 +75,8 @@ improvement.
       # A tibble: 2 × 6
         expression      min   median `itr/sec` mem_alloc `gc/sec`
         <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-      1 reticulate   1.09ms   1.31ms      604.    7.63MB     148.
-      2 grumpy       1.96ms   2.23ms      288.    15.5MB     230.
+      1 reticulate   1.79ms   2.13ms      398.    7.63MB     97.5
+      2 grumpy       2.76ms   3.26ms      198.    15.5MB    158. 
 
   ``` r
 
@@ -97,8 +97,8 @@ improvement.
       # A tibble: 2 × 6
         expression      min   median `itr/sec` mem_alloc `gc/sec`
         <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-      1 reticulate    1.1ms   1.33ms      636.    7.63MB     137.
-      2 grumpy      360.8µs 426.91µs     1951.    7.64MB     417.
+      1 reticulate   1.84ms   2.23ms      399.    7.63MB     85.8
+      2 grumpy     746.35µs 929.38µs     1025.    7.64MB    219. 
 
 - Reading data with [reticulate](https://rstudio.github.io/reticulate/)
   requires a Python installation and additional python packages, which

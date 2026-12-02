@@ -121,8 +121,8 @@ bench::mark(
     # A tibble: 2 × 6
       expression      min   median `itr/sec` mem_alloc `gc/sec`
       <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-    1 grumpy       1.02ms    3.4ms      358.    7.76MB    101.
-    2 zarr         2.76ms   2.85ms      347.     4.3MB     30.2
+    1 grumpy       1.43ms    4.7ms      259.    7.76MB     72.9
+    2 zarr         4.34ms   4.47ms      223.     4.3MB     19.4
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory
