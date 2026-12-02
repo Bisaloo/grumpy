@@ -72,3 +72,7 @@ bench::mark(
 ```
 
 There is a small time penalty for reading the Zarr file, since the various chunks need to be read and concatenated together, but the memory footprint is much smaller, and the Zarr file is much smaller on disk. This is particularly important for large datasets that do not fit into memory, as it allows for out-of-core processing of the data.
+
+```{r}
+sessionInfo()
+```
