@@ -6,7 +6,8 @@ Authors@R: c(
            comment = c(ORCID = "0000-0002-4094-1476")),
     person("Mike", "Smith", role = c("aut", "cph"),
            comment = c("Original author of portions of the C code migrated from the Rarr package")),
-        person("German Network for Bioinformatics Infrastructure - de.NBI", role = "fnd")
+    person("German Network for Bioinformatics Infrastructure - de.NBI", role = "fnd",
+           comment = c(ROR = "01vmpm840"))
     )
 Description: Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. All data types supported
     by 'NumPy', with all sizes (converted internally to R native size), both C and 'Fortran' order,
