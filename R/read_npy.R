@@ -352,7 +352,12 @@ convert_bytes_to_array <- function(
     for (j in seq_len(n_records)) {
       res[[j]] <- lapply(res_fields, `[[`, j)
     }
-    dim(res) <- shape
+    if (order == "C") {
+      dim(res) <- rev(shape)
+      res <- aperm(res)
+    } else {
+      dim(res) <- shape
+    }
     return(res)
   }
 

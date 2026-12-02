@@ -269,7 +269,7 @@ test_that("structured arrays work", {
     read_npy() |>
     expect_no_condition() |>
     expect_identical(
-      array(
+      matrix(
         list(
           list(id = 1L, value = 3.14, name = "Alice"),
           list(id = 2L, value = 2.71, name = "Bob"),
@@ -280,7 +280,9 @@ test_that("structured arrays work", {
           list(id = 7L, value = 33.12, name = "Grace"),
           list(id = 8L, value = 13.9, name = "Hugo")
         ),
-        dim = c(2L, 4L)
+        nrow = 2L,
+        ncol = 4L,
+        byrow = TRUE
       )
     )
 })
