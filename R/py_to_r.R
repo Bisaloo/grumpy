@@ -4,6 +4,10 @@
 # The helpers below parse it without evaluating it since it may contain arbitrary
 # code. See https://github.com/Bisaloo/grumpy/issues/33.
 
+# We can set `useBytes = TRUE` in string operations because the spec says:
+# "It is an ASCII string which contains a Python literal expression of a
+# dictionary."
+
 # Split on commas that are not inside nested parentheses or brackets
 py_split_top_level <- function(x) {
   # (?x) allows comments and whitespace. `(*SKIP)(*FAIL)` makes the regex
@@ -19,7 +23,7 @@ py_split_top_level <- function(x) {
     |
     ,\s*                                 # top-level comma, and any potential whitespace
   )"
-  parts <- strsplit(x, sep, perl = TRUE)[[1L]]
+  parts <- strsplit(x, sep, perl = TRUE, useBytes = TRUE)[[1L]]
   parts[nzchar(parts)]
 }
 
@@ -31,7 +35,7 @@ py_dict_to_r_list <- function(dict) {
     py_split_top_level()
 
   # Entries look like "'key': value"
-  colon <- regexpr(":", entries, fixed = TRUE)
+  colon <- regexpr(":", entries, fixed = TRUE, useBytes = TRUE)
   keys <- remove_surround(substr(entries, 1L, colon - 1L), "'", "'")
   values <- trimws(substring(entries, colon + 1L))
   as.list(setNames(values, keys))
@@ -42,7 +46,7 @@ py_dict_to_r_list <- function(dict) {
 py_tuple_to_r_c <- function(tuple, type = c("numeric", "character")) {
   parts <- tuple |>
     remove_surround("(", ")") |>
-    strsplit("\\s*,\\s*", perl = TRUE) |>
+    strsplit("\\s*,\\s*", perl = TRUE, useBytes = TRUE) |>
     _[[1L]] |>
     remove_surround("'", "'")
   parts <- parts[nzchar(parts)]
