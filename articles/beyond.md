@@ -19,69 +19,13 @@ library(grumpy)
 library(Rarr)
 ```
 
-## Introduction to Zarr
-
-If you now understand how the `.npy` file format works, the Zarr format
-is a natural extension of it. Zarr is a chunked, compressed,
-N-dimensional array storage format. Each chunk of data corresponds to a
-small sub-array of the original array, and is stored in a separate file,
-**in a format nearly identical to `.npy`**. The chunk is then usually
-compressed with high-performance compression algorithms such as `zlib`,
-`blosc`, or `zstd`.
-
-One benefit of this chunked approach is that it allows for efficient
-reading and writing of large arrays, as only the necessary chunks need
-to be read or written, rather than the entire array. This is
-particularly useful for large datasets that do not fit into memory, as
-it allows for out-of-core processing of the data. It also provides
-strong benefits when some chunks are “empty” (e.g. filled with zeros,
-such as the white/black background of an image), as these chunks can be
-skipped during reading and writing, and thus reduce the overall storage
-requirements of the dataset.
+Let’s start by generating a sample `.npy` file to use in our benchmarks.
 
 ``` r
 
 x <- matrix(0L, nrow = 1000L, ncol = 1000L)
 x[300L:400L, 700L:800L] <- seq_len(101L * 101L)
-
-f_zarr <- withr::local_tempfile(fileext = ".zarr")
 ```
-
-``` r
-
-Rarr::write_zarr_array(x, f_zarr, chunk_dim = c(100L, 100L), compressor = NULL)
-```
-
-## Storage size comparison
-
-An equivalent `.npy` is 800 MB (`10 000 * 10 000 * 8` bytes). Let’s look
-at the size of the Zarr file on disk:
-
-``` r
-
-size <- list.files(f_zarr, full.names = TRUE, recursive = TRUE) |>
-  file.info() |>
-  subset(select = "size") |>
-  sum()
-size
-```
-
-    [1] 80576
-
-**Without compression**, the equivalent Zarr data is thus 320 kB on
-disk, so 9929 times smaller than the `.npy` file. We could also use
-compression to further reduce the size of the Zarr file on disk, but
-this is out of scope for this vignette.
-
-## Decoding speed comparison
-
-We can also compare the speed of reading the `.npy` file with
-[grumpy](https://hugogruson.fr/grumpy/) and the Zarr file with
-[Rarr](https://huber-group-embl.github.io/Rarr/). To do so, we need to
-actually generate the data. We do it via
-[reticulate](https://rstudio.github.io/reticulate/) because writing
-`.npy` files is out of scope for
-[grumpy](https://hugogruson.fr/grumpy/).
 
 ``` r
 
@@ -97,6 +41,74 @@ f_npy <- withr::local_tempfile(fileext = ".npy")
 np$save(f_npy, x)
 ```
 
+## Introduction to Zarr
+
+If you now understand how the `.npy` file format works, the Zarr format
+is a natural extension of it. Zarr is a chunked, compressed,
+N-dimensional array storage format. Each chunk of data corresponds to a
+small sub-array of the original array, and is stored in a separate file,
+**in a format nearly identical to `.npy`**. The chunk is then usually
+compressed with high-performance compression algorithms such as `gzip`,
+`blosc`, or `zstd`.
+
+One benefit of this chunked approach is that it allows for efficient
+reading and writing of large arrays, as only the necessary chunks need
+to be read or written, rather than the entire array. This is
+particularly useful for large datasets that do not fit into memory, as
+it allows for out-of-core processing of the data. It also provides
+strong benefits when some chunks are “empty” (e.g. filled with zeros,
+such as the white/black background of an image), as these chunks can be
+skipped during reading and writing, and thus reduce the overall storage
+requirements of the dataset.
+
+``` r
+
+f_zarr <- withr::local_tempfile(fileext = ".zarr")
+```
+
+``` r
+
+Rarr::write_zarr_array(x, f_zarr, chunk_dim = c(100L, 100L), compressor = NULL)
+```
+
+## Storage size comparison
+
+Let’s look at the size of the Zarr file on disk:
+
+``` r
+
+size_zarr <- list.files(f_zarr, full.names = TRUE, recursive = TRUE) |>
+  file.info() |>
+  subset(select = "size") |>
+  sum()
+size_npy <- file.info(f_npy)$size
+size_zarr
+```
+
+    [1] 80576
+
+``` r
+
+size_npy
+```
+
+    [1] 4000128
+
+**Without compression**, the equivalent Zarr data is thus 80.6 kB on
+disk, so 50 times smaller than the `.npy` file (4 MB). We could also use
+compression to further reduce the size of the Zarr file on disk, but
+this is out of scope for this vignette.
+
+## Decoding speed comparison
+
+We can also compare the speed of reading the `.npy` file with
+[grumpy](https://hugogruson.fr/grumpy/) and the Zarr file with
+[Rarr](https://huber-group-embl.github.io/Rarr/). To do so, we need to
+actually generate the data. We do it via
+[reticulate](https://rstudio.github.io/reticulate/) because writing
+`.npy` files is out of scope for
+[grumpy](https://hugogruson.fr/grumpy/).
+
 ``` r
 
 bench::mark(
@@ -109,8 +121,8 @@ bench::mark(
     # A tibble: 2 × 6
       expression      min   median `itr/sec` mem_alloc `gc/sec`
       <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-    1 grumpy       1.52ms   4.55ms      269.    7.76MB     75.7
-    2 zarr         3.92ms   4.25ms      234.     4.3MB     20.3
+    1 grumpy       1.61ms   4.87ms      253.    7.76MB     71.5
+    2 zarr         4.39ms    4.6ms      212.     4.3MB     18.4
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory

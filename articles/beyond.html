@@ -78,52 +78,61 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://hugogruson.fr/grumpy/">grumpy</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://huber-group-embl.github.io/Rarr/" class="external-link">Rarr</a></span><span class="op">)</span></span></code></pre></div>
 </div>
-<section class="level2"><h2 id="introduction-to-zarr">Introduction to Zarr<a class="anchor" aria-label="anchor" href="#introduction-to-zarr"></a>
-</h2>
-<p>If you now understand how the <code>.npy</code> file format works, the Zarr format is a natural extension of it. Zarr is a chunked, compressed, N-dimensional array storage format. Each chunk of data corresponds to a small sub-array of the original array, and is stored in a separate file, <strong>in a format nearly identical to <code>.npy</code></strong>. The chunk is then usually compressed with high-performance compression algorithms such as <code>zlib</code>, <code>blosc</code>, or <code>zstd</code>.</p>
-<p>One benefit of this chunked approach is that it allows for efficient reading and writing of large arrays, as only the necessary chunks need to be read or written, rather than the entire array. This is particularly useful for large datasets that do not fit into memory, as it allows for out-of-core processing of the data. It also provides strong benefits when some chunks are “empty” (e.g. filled with zeros, such as the white/black background of an image), as these chunks can be skipped during reading and writing, and thus reduce the overall storage requirements of the dataset.</p>
+<p>Let’s start by generating a sample <code>.npy</code> file to use in our benchmarks.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">0L</span>, nrow <span class="op">=</span> <span class="fl">1000L</span>, ncol <span class="op">=</span> <span class="fl">1000L</span><span class="op">)</span></span>
-<span><span class="va">x</span><span class="op">[</span><span class="fl">300L</span><span class="op">:</span><span class="fl">400L</span>, <span class="fl">700L</span><span class="op">:</span><span class="fl">800L</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">101L</span> <span class="op">*</span> <span class="fl">101L</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">f_zarr</span> <span class="op">&lt;-</span> <span class="fu">withr</span><span class="fu">::</span><span class="fu"><a href="https://withr.r-lib.org/reference/with_tempfile.html" class="external-link">local_tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".zarr"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">x</span><span class="op">[</span><span class="fl">300L</span><span class="op">:</span><span class="fl">400L</span>, <span class="fl">700L</span><span class="op">:</span><span class="fl">800L</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">101L</span> <span class="op">*</span> <span class="fl">101L</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">Rarr</span><span class="fu">::</span><span class="fu"><a href="https://huber-group-embl.github.io/Rarr/reference/write_zarr_array.html" class="external-link">write_zarr_array</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">f_zarr</span>, chunk_dim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100L</span>, <span class="fl">100L</span><span class="op">)</span>, compressor <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-</div>
-</section><section class="level2"><h2 id="storage-size-comparison">Storage size comparison<a class="anchor" aria-label="anchor" href="#storage-size-comparison"></a>
-</h2>
-<p>An equivalent <code>.npy</code> is 800 MB (<code>10 000 * 10 000 * 8</code> bytes). Let’s look at the size of the Zarr file on disk:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">f_zarr</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.info.html" class="external-link">file.info</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="st">"size"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">size</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 80576</code></pre>
-</div>
-</div>
-<p><strong>Without compression</strong>, the equivalent Zarr data is thus 320 kB on disk, so 9929 times smaller than the <code>.npy</code> file. We could also use compression to further reduce the size of the Zarr file on disk, but this is out of scope for this vignette.</p>
-</section><section class="level2"><h2 id="decoding-speed-comparison">Decoding speed comparison<a class="anchor" aria-label="anchor" href="#decoding-speed-comparison"></a>
-</h2>
-<p>We can also compare the speed of reading the <code>.npy</code> file with <a href="https://hugogruson.fr/grumpy/">grumpy</a> and the Zarr file with <a href="https://huber-group-embl.github.io/Rarr/" class="external-link">Rarr</a>. To do so, we need to actually generate the data. We do it via <a href="https://rstudio.github.io/reticulate/" class="external-link">reticulate</a> because writing <code>.npy</code> files is out of scope for <a href="https://hugogruson.fr/grumpy/">grumpy</a>.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rstudio.github.io/reticulate/" class="external-link">reticulate</a></span><span class="op">)</span></span>
 <span><span class="va">np</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rstudio.github.io/reticulate/reference/import.html" class="external-link">import</a></span><span class="op">(</span><span class="st">"numpy"</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Downloading uv...Done!</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">f_npy</span> <span class="op">&lt;-</span> <span class="fu">withr</span><span class="fu">::</span><span class="fu"><a href="https://withr.r-lib.org/reference/with_tempfile.html" class="external-link">local_tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".npy"</span><span class="op">)</span></span>
 <span><span class="va">np</span><span class="op">$</span><span class="fu">save</span><span class="op">(</span><span class="va">f_npy</span>, <span class="va">x</span><span class="op">)</span></span></code></pre></div>
 </div>
+<section class="level2"><h2 id="introduction-to-zarr">Introduction to Zarr<a class="anchor" aria-label="anchor" href="#introduction-to-zarr"></a>
+</h2>
+<p>If you now understand how the <code>.npy</code> file format works, the Zarr format is a natural extension of it. Zarr is a chunked, compressed, N-dimensional array storage format. Each chunk of data corresponds to a small sub-array of the original array, and is stored in a separate file, <strong>in a format nearly identical to <code>.npy</code></strong>. The chunk is then usually compressed with high-performance compression algorithms such as <code>gzip</code>, <code>blosc</code>, or <code>zstd</code>.</p>
+<p>One benefit of this chunked approach is that it allows for efficient reading and writing of large arrays, as only the necessary chunks need to be read or written, rather than the entire array. This is particularly useful for large datasets that do not fit into memory, as it allows for out-of-core processing of the data. It also provides strong benefits when some chunks are “empty” (e.g. filled with zeros, such as the white/black background of an image), as these chunks can be skipped during reading and writing, and thus reduce the overall storage requirements of the dataset.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">f_zarr</span> <span class="op">&lt;-</span> <span class="fu">withr</span><span class="fu">::</span><span class="fu"><a href="https://withr.r-lib.org/reference/with_tempfile.html" class="external-link">local_tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".zarr"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">Rarr</span><span class="fu">::</span><span class="fu"><a href="https://huber-group-embl.github.io/Rarr/reference/write_zarr_array.html" class="external-link">write_zarr_array</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">f_zarr</span>, chunk_dim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100L</span>, <span class="fl">100L</span><span class="op">)</span>, compressor <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+</div>
+</section><section class="level2"><h2 id="storage-size-comparison">Storage size comparison<a class="anchor" aria-label="anchor" href="#storage-size-comparison"></a>
+</h2>
+<p>Let’s look at the size of the Zarr file on disk:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">size_zarr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">f_zarr</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.info.html" class="external-link">file.info</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="st">"size"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">size_npy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.info.html" class="external-link">file.info</a></span><span class="op">(</span><span class="va">f_npy</span><span class="op">)</span><span class="op">$</span><span class="va">size</span></span>
+<span><span class="va">size_zarr</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 80576</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">size_npy</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4000128</code></pre>
+</div>
+</div>
+<p><strong>Without compression</strong>, the equivalent Zarr data is thus 80.6 kB on disk, so 50 times smaller than the <code>.npy</code> file (4 MB). We could also use compression to further reduce the size of the Zarr file on disk, but this is out of scope for this vignette.</p>
+</section><section class="level2"><h2 id="decoding-speed-comparison">Decoding speed comparison<a class="anchor" aria-label="anchor" href="#decoding-speed-comparison"></a>
+</h2>
+<p>We can also compare the speed of reading the <code>.npy</code> file with <a href="https://hugogruson.fr/grumpy/">grumpy</a> and the Zarr file with <a href="https://huber-group-embl.github.io/Rarr/" class="external-link">Rarr</a>. To do so, we need to actually generate the data. We do it via <a href="https://rstudio.github.io/reticulate/" class="external-link">reticulate</a> because writing <code>.npy</code> files is out of scope for <a href="https://hugogruson.fr/grumpy/">grumpy</a>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span></span>
 <span>  grumpy <span class="op">=</span> <span class="fu"><a href="../reference/read_npy.html">read_npy</a></span><span class="op">(</span><span class="va">f_npy</span><span class="op">)</span>,</span>
 <span>  zarr <span class="op">=</span> <span class="fu"><a href="https://huber-group-embl.github.io/Rarr/reference/read_zarr_array.html" class="external-link">read_zarr_array</a></span><span class="op">(</span><span class="va">f_zarr</span><span class="op">)</span>,</span>
@@ -133,13 +142,13 @@
 <pre><code># A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 grumpy       1.52ms   4.55ms      269.    7.76MB     75.7
-2 zarr         3.92ms   4.25ms      234.     4.3MB     20.3</code></pre>
+1 grumpy       1.61ms   4.87ms      253.    7.76MB     71.5
+2 zarr         4.39ms    4.6ms      212.     4.3MB     18.4</code></pre>
 </div>
 </div>
 <p>There is a small time penalty for reading the Zarr file, since the various chunks need to be read and concatenated together, but the memory footprint is much smaller, and the Zarr file is much smaller on disk. This is particularly important for large datasets that do not fit into memory, as it allows for out-of-core processing of the data.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>R version 4.6.2 (2026-10-29)
