@@ -74,8 +74,8 @@ improvement.
 
       Unit: milliseconds
              expr      min       lq     mean   median       uq      max neval
-       reticulate 1.253439 1.641103 3.876510 1.823638 4.040471 129.7957  1000
-           grumpy 2.407199 2.721345 6.312154 3.121673 4.919088 130.9160  1000
+       reticulate 1.327552 1.611458 3.833752 1.887634 3.718859 137.7035  1000
+           grumpy 2.452964 2.738307 6.212980 2.949306 4.937950 136.8789  1000
 
   ``` r
 
@@ -94,9 +94,9 @@ improvement.
   ```
 
       Unit: microseconds
-             expr      min        lq     mean    median       uq      max neval
-       reticulate 1264.044 1623.4225 3511.969 1775.5525 3848.887 133900.8  1000
-           grumpy  506.781  674.9005 2181.331  887.3555 1154.717 132889.3  1000
+             expr      min        lq     mean   median       uq      max neval
+       reticulate 1301.063 1599.4705 3484.140 1787.184 2207.574 134712.8  1000
+           grumpy  490.849  695.1925 1939.291  872.932 1157.234 133197.6  1000
 
 - Reading data with [reticulate](https://rstudio.github.io/reticulate/)
   requires a Python installation and additional python packages, which

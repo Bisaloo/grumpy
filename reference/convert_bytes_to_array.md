@@ -7,7 +7,7 @@ various data types and endianness specified in the .npy file header.
 ## Usage
 
 ``` r
-convert_bytes_to_array(bytes, what, shape, size, endian)
+convert_bytes_to_array(bytes, what, shape, size, endian, order = "F")
 ```
 
 ## Arguments
@@ -34,6 +34,11 @@ convert_bytes_to_array(bytes, what, shape, size, endian)
 
   The endianness of the data (`"little"`, `"big"`, or `NA` for
   single-byte types)
+
+- order:
+
+  The memory layout order of the array (`"C"` for row-major, `"F"` for
+  column-major)
 
 ## Value
 

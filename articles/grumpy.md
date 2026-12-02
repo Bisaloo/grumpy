@@ -50,9 +50,9 @@ read_npy(system.file("extdata", "test_2d.npy", package = "grumpy"))
 ```
 
          [,1] [,2] [,3] [,4]
-    [1,]    0    3    6    9
-    [2,]    1    4    7   10
-    [3,]    2    5    8   11
+    [1,]    0    1    2    3
+    [2,]    4    5    6    7
+    [3,]    8    9   10   11
 
 If supported on your platform (POSIX-compatible platforms; i.e., Linux
 and macOS), `grumpy` can also memory-map the data payload of `.npy`
@@ -162,12 +162,12 @@ unlist(struct) |>
 
       V1    V2      V3
     1  1  3.14   Alice
-    2  2  2.71     Bob
-    3  3  1.62 Charlie
-    4  4     0    Dave
-    5  5    -1     Eve
-    6  6     2   Frank
-    7  7 33.12   Grace
+    2  5    -1     Eve
+    3  2  2.71     Bob
+    4  6     2   Frank
+    5  3  1.62 Charlie
+    6  7 33.12   Grace
+    7  4     0    Dave
     8  8  13.9    Hugo
 
 Doing so loses the original shape of the array, but it is unclear if
