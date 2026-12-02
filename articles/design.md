@@ -61,42 +61,44 @@ improvement.
   x <- np$random$rand(1000L, 1000L)
   np$save(f, x)
 
-  microbenchmark::microbenchmark(
+  bench::mark(
     reticulate = {
       x <- np$load(f)
     },
     grumpy = {
       x <- grumpy::read_npy(f)
     },
-    times = 1e3
+    iterations = 1e3
   )
   ```
 
-      Unit: milliseconds
-             expr      min       lq     mean   median       uq      max neval
-       reticulate 1.516448 1.879176 4.233776 2.051210 4.398686 147.2381  1000
-           grumpy 2.984163 3.323006 7.587846 3.610051 5.830008 231.4946  1000
+      # A tibble: 2 × 6
+        expression      min   median `itr/sec` mem_alloc `gc/sec`
+        <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
+      1 reticulate   1.46ms   1.86ms      453.    7.63MB     111.
+      2 grumpy       2.76ms   3.26ms      203.    15.5MB     162.
 
   ``` r
 
   ## On platform that support it, lazy reading offers even better performance for large files
   if (Sys.info()[["sysname"]] %in% c("Linux", "Darwin")) {
-    microbenchmark::microbenchmark(
+    bench::mark(
       reticulate = {
         x <- np$load(f)
       },
       grumpy = {
         x <- grumpy::read_npy(f, lazy = TRUE)
       },
-      times = 1e3
+      iterations = 1e3
     )
   }
   ```
 
-      Unit: microseconds
-             expr      min       lq     mean   median       uq      max neval
-       reticulate 1560.974 1865.466 3355.913 1981.678 4049.253 150722.5  1000
-           grumpy  592.368  869.414 3178.099 1081.247 3188.331 151445.3  1000
+      # A tibble: 2 × 6
+        expression      min   median `itr/sec` mem_alloc `gc/sec`
+        <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
+      1 reticulate   1.44ms   1.85ms      483.    7.63MB     104.
+      2 grumpy     554.06µs 748.36µs     1185.    7.64MB     253.
 
 - Reading data with [reticulate](https://rstudio.github.io/reticulate/)
   requires a Python installation and additional python packages, which
@@ -116,3 +118,39 @@ improvement.
   us to do that in the future. Another good example are structured data
   types (record arrays), which are returned as `data.frame`s, not
   `array`s, with [reticulate](https://rstudio.github.io/reticulate/).
+
+``` r
+
+sessionInfo()
+```
+
+    R version 4.6.2 (2026-10-29)
+    Platform: x86_64-pc-linux-gnu
+    Running under: Ubuntu 26.04.1 LTS
+
+    Matrix products: default
+    BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+    locale:
+     [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
+     [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8
+     [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C
+    [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C
+
+    time zone: UTC
+    tzcode source: system (glibc)
+
+    attached base packages:
+    [1] stats     graphics  grDevices utils     datasets  methods   base
+
+    loaded via a namespace (and not attached):
+     [1] vctrs_0.7.3       cli_3.6.6         knitr_1.52        rlang_1.3.0
+     [5] xfun_0.63         otel_0.3.0        bench_1.1.4       png_0.1-9
+     [9] jsonlite_2.0.0    glue_1.8.1        grumpy_0.2.0.9000 rprojroot_2.1.1
+    [13] htmltools_0.5.9   rmarkdown_2.32    rappdirs_0.3.4    grid_4.6.2
+    [17] tibble_3.3.1      evaluate_1.0.5    fastmap_1.2.0     profmem_0.7.0
+    [21] yaml_2.3.12       lifecycle_1.0.5   compiler_4.6.2    pkgconfig_2.0.3
+    [25] Rcpp_1.1.2        here_1.0.2        lattice_0.23-1    digest_0.6.39
+    [29] utf8_1.2.6        reticulate_1.47.0 pillar_1.11.1     magrittr_2.0.5
+    [33] Matrix_1.7-6      tools_4.6.2       withr_3.0.3      

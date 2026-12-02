@@ -99,20 +99,68 @@ np$save(f_npy, x)
 
 ``` r
 
-microbenchmark::microbenchmark(
+bench::mark(
   grumpy = read_npy(f_npy),
   zarr = read_zarr_array(f_zarr),
-  times = 50L
+  iterations = 50L
 )
 ```
 
-    Unit: milliseconds
-       expr      min       lq     mean   median       uq       max neval
-     grumpy 1.663707 1.798266 3.286392 1.906386 4.847626 10.197536    50
-       zarr 2.727504 2.884425 3.528459 3.140165 3.565665  6.970633    50
+    # A tibble: 2 × 6
+      expression      min   median `itr/sec` mem_alloc `gc/sec`
+      <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
+    1 grumpy       1.52ms   4.55ms      269.    7.76MB     75.7
+    2 zarr         3.92ms   4.25ms      234.     4.3MB     20.3
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory
 footprint is much smaller, and the Zarr file is much smaller on disk.
 This is particularly important for large datasets that do not fit into
 memory, as it allows for out-of-core processing of the data.
+
+``` r
+
+sessionInfo()
+```
+
+    R version 4.6.2 (2026-10-29)
+    Platform: x86_64-pc-linux-gnu
+    Running under: Ubuntu 26.04.1 LTS
+
+    Matrix products: default
+    BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+    locale:
+     [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
+     [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8
+     [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C
+    [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C
+
+    time zone: UTC
+    tzcode source: system (glibc)
+
+    attached base packages:
+    [1] stats     graphics  grDevices utils     datasets  methods   base
+
+    other attached packages:
+    [1] reticulate_1.47.0 Rarr_2.3.10       grumpy_0.2.0.9000
+
+    loaded via a namespace (and not attached):
+     [1] Matrix_1.7-6        jsonlite_2.0.0      compiler_4.6.2
+     [4] crayon_1.5.3        Rcpp_1.1.2          IRanges_2.46.0
+     [7] png_0.1-9           yaml_2.3.12         fastmap_1.2.0
+    [10] lattice_0.23-1      here_1.0.2          R6_2.6.1
+    [13] S4Arrays_1.12.1     generics_0.1.4      curl_8.2.0
+    [16] httr2_1.3.0         knitr_1.52          BiocGenerics_0.58.1
+    [19] tibble_3.3.1        paws.storage_0.11.0 rprojroot_2.1.1
+    [22] pillar_1.11.1       paws.common_0.9.0   R.utils_2.13.0
+    [25] rlang_1.3.0         utf8_1.2.6          xfun_0.63
+    [28] otel_0.3.0          cli_3.6.6           withr_3.0.3
+    [31] magrittr_2.0.5      digest_0.6.39       grid_4.6.2
+    [34] rappdirs_0.3.4      lifecycle_1.0.5     vctrs_0.7.3
+    [37] R.methodsS3_1.8.2   R.oo_1.27.1         S4Vectors_0.50.3
+    [40] bench_1.1.4         evaluate_1.0.5      glue_1.8.1
+    [43] abind_1.4-8         stats4_4.6.2        profmem_0.7.0
+    [46] rmarkdown_2.32      pkgconfig_2.0.3     tools_4.6.2
+    [49] htmltools_0.5.9    
