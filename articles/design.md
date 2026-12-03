@@ -75,8 +75,8 @@ improvement.
       # A tibble: 2 × 6
         expression      min   median `itr/sec` mem_alloc `gc/sec`
         <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-      1 reticulate   1.68ms   2.12ms      402.    7.63MB     98.5
-      2 grumpy       2.74ms   3.19ms      200.    15.5MB    160. 
+      1 reticulate   1.25ms   1.46ms      556.    7.63MB     136.
+      2 grumpy       2.43ms   2.75ms      225.   15.51MB     180.
 
   ``` r
 
@@ -97,8 +97,8 @@ improvement.
       # A tibble: 2 × 6
         expression      min   median `itr/sec` mem_alloc `gc/sec`
         <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-      1 reticulate   1.76ms   2.12ms      419.    7.63MB     90.1
-      2 grumpy     726.58µs 892.39µs      988.    7.64MB    211. 
+      1 reticulate   1.27ms   1.45ms      599.    7.63MB     129.
+      2 grumpy     497.04µs 569.94µs     1531.    7.64MB     327.
 
 - Reading data with [reticulate](https://rstudio.github.io/reticulate/)
   requires a Python installation and additional python packages, which
@@ -147,7 +147,7 @@ sessionInfo()
     loaded via a namespace (and not attached):
      [1] vctrs_0.7.3       cli_3.6.6         knitr_1.52        rlang_1.3.0
      [5] xfun_0.63         otel_0.3.0        bench_1.1.4       png_0.1-9
-     [9] jsonlite_2.0.0    glue_1.8.1        grumpy_1.0.0      rprojroot_2.1.1
+     [9] jsonlite_2.0.0    glue_1.8.1        grumpy_1.0.0.9000 rprojroot_2.1.1
     [13] htmltools_0.5.9   rmarkdown_2.32    rappdirs_0.3.4    grid_4.6.2
     [17] tibble_3.3.1      evaluate_1.0.5    fastmap_1.2.0     profmem_0.7.0
     [21] yaml_2.3.12       lifecycle_1.0.5   compiler_4.6.2    pkgconfig_2.0.3

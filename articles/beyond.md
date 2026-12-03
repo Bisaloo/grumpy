@@ -121,8 +121,8 @@ bench::mark(
     # A tibble: 2 × 6
       expression      min   median `itr/sec` mem_alloc `gc/sec`
       <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-    1 grumpy       1.54ms   4.83ms      247.    7.76MB     69.8
-    2 zarr         4.47ms   4.64ms      213.     4.3MB     18.5
+    1 grumpy       1.26ms   4.13ms      277.    7.76MB     78.1
+    2 zarr         3.42ms   3.57ms      279.     4.3MB     24.3
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory
@@ -156,7 +156,7 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] reticulate_1.47.0 Rarr_2.3.10       grumpy_1.0.0
+    [1] reticulate_1.47.0 Rarr_2.3.10       grumpy_1.0.0.9000
 
     loaded via a namespace (and not attached):
      [1] Matrix_1.7-6        jsonlite_2.0.0      compiler_4.6.2
