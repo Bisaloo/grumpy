@@ -10,12 +10,11 @@
   package
 
 - **German Network for Bioinformatics Infrastructure - de.NBI**. Funder.
-  [![ROR](https://raw.githubusercontent.com/ror-community/ror-logos/main/ror-icon-rgb.svg)](https://ror.org/01vmpm840)
 
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/Bisaloo/grumpy/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/Bisaloo/grumpy/blob/v1.0.0/DESCRIPTION)
 
 Gruson H, Smith M (2026). *grumpy: Read 'NumPy' '.npy' and '.npz'
 Files*. R package version 1.0.0, <https://hugogruson.fr/grumpy/>.

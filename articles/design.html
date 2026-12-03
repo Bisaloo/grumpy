@@ -61,7 +61,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/Bisaloo/grumpy/blob/main/vignettes/articles/design.qmd" class="external-link"><code>vignettes/articles/design.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Bisaloo/grumpy/blob/v1.0.0/vignettes/articles/design.qmd" class="external-link"><code>vignettes/articles/design.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -115,8 +115,8 @@
 <pre><code># A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 reticulate   1.22ms   1.44ms      564.    7.63MB     138.
-2 grumpy       2.35ms   2.67ms      228.    15.5MB     182.</code></pre>
+1 reticulate   1.68ms   2.12ms      402.    7.63MB     98.5
+2 grumpy       2.74ms   3.19ms      200.    15.5MB    160. </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## On platform that support it, lazy reading offers even better performance for large files</span></span>
@@ -135,8 +135,8 @@
 <pre><code># A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 reticulate   1.23ms   1.41ms      609.    7.63MB     131.
-2 grumpy     487.59µs 578.83µs     1464.    7.64MB     313.</code></pre>
+1 reticulate   1.76ms   2.12ms      419.    7.63MB     90.1
+2 grumpy     726.58µs 892.39µs      988.    7.64MB    211. </code></pre>
 </div>
 </div>
 </li>
