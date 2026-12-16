@@ -382,6 +382,7 @@ convert_bytes_to_array <- function(
   if (order == "C") {
     shape <- rev(shape)
   }
+
   res <- .Call(
     C_type_convert,
     bytes,
@@ -392,8 +393,24 @@ convert_bytes_to_array <- function(
     PACKAGE = "grumpy"
   )
   if (order == "C") {
-    res <- aperm(res)
+    res <- perm(res)
   }
 
   return(res)
+}
+
+# Like perm() but drop ineffective dimensions before transposing
+perm <- function(a) {
+  to_keep <- dim(a) != 1L
+  if (sum(to_keep) <= 1L) {
+    return(a)
+  }
+  if (sum(to_keep) == 2L) {
+    b <- t(drop(a))
+    dim(b) <- rev(dim(a))
+    return(b)
+  }
+  b <- aperm(drop(a))
+  dim(b) <- rev(dim(a))
+  return(b)
 }
