@@ -108,7 +108,7 @@ read_npy <- function(file, lazy = FALSE, ...) {
 
   # Read the data
   num_elements <- prod(header$shape)
-  n_bytes <- sum(num_elements * header$nbytes)
+  n_bytes <- num_elements * sum(unlist(header$nbytes))
 
   if (lazy) {
     # Offset of the payload is wherever the connection currently sits:
@@ -231,11 +231,11 @@ parse_npy_datatype <- function(descr) {
     return(
       list(
         base_type = setNames(
-          vapply(types, function(x) x$base_type, character(1L)),
+          lapply(types, function(x) x$base_type),
           nms
         ),
-        nbytes = vapply(types, function(x) x$nbytes, integer(1L)),
-        endian = vapply(types, function(x) x$endian, character(1L))
+        nbytes = lapply(types, function(x) x$nbytes),
+        endian = lapply(types, function(x) x$endian)
       )
     )
   }
@@ -318,9 +318,11 @@ convert_bytes_to_array <- function(
   # but it allows backwards compatibility in Rarr.
   order = "F"
 ) {
-  if (length(what) > 1L) {
+  # FIXME: is.list() is sufficient. The second condition is for backwards
+  # compatibility with older code that might pass a vector instead of a list.
+  if (is.list(what) || length(what) > 1L) {
     # structured datatype
-    record_size <- sum(size)
+    record_size <- sum(unlist(size))
     n_records <- prod(shape)
 
     # Byte offset of each field within one record

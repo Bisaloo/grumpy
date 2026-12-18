@@ -287,6 +287,22 @@ test_that("structured arrays work", {
     )
 })
 
+test_that("single-field structured arrays work", {
+  # https://github.com/Bisaloo/grumpy/issues/37
+  system.file("extdata", "test_str_singlefield.npy", package = "grumpy") |>
+    read_npy() |>
+    expect_no_condition() |>
+    expect_identical(
+      array(
+        list(
+          list(a = 1L),
+          list(a = 2L)
+        ),
+        dim = 2L
+      )
+    )
+})
+
 test_that("higher-dimension arrays work", {
   system.file("extdata", "test_2d.npy", package = "grumpy") |>
     read_npy() |>
