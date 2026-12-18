@@ -1,3 +1,5 @@
+skip_if_not_installed("zip")
+
 test_that("read_npz() works", {
   res <- system.file("extdata", "test.npz", package = "grumpy") |>
     read_npz() |>
@@ -26,4 +28,43 @@ test_that("read_npz() works with arrays argument", {
     expect_no_condition()
 
   expect_identical(partial_numeric[[1L]], full_read[["y"]])
+})
+
+npz_file <- function(name) {
+  system.file("extdata", paste0("test_npz_", name, ".npz"), package = "grumpy")
+}
+
+test_that("read_npz() handles empty archives and selections", {
+  empty <- read_npz(npz_file("empty"))
+  expect_identical(empty, setNames(list(), character(0L)))
+
+  f <- system.file("extdata", "test.npz", package = "grumpy")
+  for (arrays in list(character(0L), integer(0L), numeric(0L), 0, 0L)) {
+    expect_identical(read_npz(f, arrays = arrays), empty)
+  }
+})
+
+test_that("read_npz() ignores non-array members", {
+  f <- npz_file("extra")
+  expect_identical(read_npz(f), list(x = array(0L:2L, dim = 3L)))
+})
+
+test_that("read_npz() validates complete members", {
+  for (name in c("corrupt", "trailing_corrupt")) {
+    expect_error(read_npz(npz_file(name)), "archive is corrupted", fixed = TRUE)
+  }
+})
+
+test_that("read_npz() rejects duplicate array names", {
+  f <- npz_file("duplicate")
+  expect_error(read_npz(f), "Duplicate array names.*x")
+})
+
+test_that("read_npz() only reads selected members", {
+  f <- npz_file("invalid")
+  expect_error(read_npz(f), "notes.npy", fixed = TRUE)
+  expect_identical(
+    read_npz(f, arrays = "x"),
+    list(x = array(0L:2L, dim = 3L))
+  )
 })
