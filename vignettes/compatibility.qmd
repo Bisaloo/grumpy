@@ -27,7 +27,9 @@ sprintf("- `%s`", types) |>
   cat(sep = "\n")
 ```
 
-- structured data types (record arrays). Each element of the array is a combination of multiple fields, which can be of different data types.
+- structured data types (record arrays). Each element of the array is a combination of multiple fields, which can be of different data types. Single-field records and nested records are supported.
+
+Structured arrays are returned as arrays of named lists, with field names preserved at every nesting level. Converting these records to a `data.frame` or another tabular representation is left to the user.
 
 ::: {.callout-tip title="Caveats"}
 
