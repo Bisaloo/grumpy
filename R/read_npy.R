@@ -372,13 +372,6 @@ convert_bytes_to_array <- function(
     return(array("", dim = shape))
   }
 
-  # FIXME: optimize this
-  if (what != "unicode" && !is.na(endian) && endian != .Platform$endian) {
-    ind <- rep_len(rev(seq_len(size)), length(bytes)) +
-      (seq_along(bytes) - 1L) %/% size * size
-    bytes <- bytes[ind]
-  }
-
   if (order == "C") {
     shape <- rev(shape)
   }

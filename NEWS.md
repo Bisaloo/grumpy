@@ -1,5 +1,10 @@
 # grumpy (development version)
 
+* `convert_bytes_to_array()` now swaps non-native-endian bytes in C, reducing
+  memory use and improving performance in the rare case where file endianness
+  didn't match platform endianness. The expectation is that most, if not all,
+  files and platforms use little-endianness today.
+
 # grumpy 1.0.0
 
 ## Bug fixes

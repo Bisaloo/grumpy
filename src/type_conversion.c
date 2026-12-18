@@ -16,6 +16,27 @@ SEXP type_convert(SEXP input, SEXP what, SEXP _n_bytes, SEXP dims, SEXP _endian)
     Rf_error("Invalid type length or buffer length not divisible by type length");
   }
 
+  if (strcmp(type, "unicode") != 0 && type_len > 1 &&
+      TYPEOF(_endian) == STRSXP && XLENGTH(_endian) > 0 &&
+      STRING_ELT(_endian, 0) != NA_STRING) {
+    const char *endian = CHAR(STRING_ELT(_endian, 0));
+#ifdef WORDS_BIGENDIAN
+    const char *host_endian = "big";
+#else
+    const char *host_endian = "little";
+#endif
+
+    if (strcmp(endian, host_endian) != 0) {
+      char *swapped_buffer = (char *)R_alloc((size_t)buf_len, sizeof(char));
+      for (R_xlen_t i = 0; i < buf_len; i += type_len) {
+        for (int j = 0; j < type_len; j++) {
+          swapped_buffer[i + j] = ((const char *)raw_buffer)[i + type_len - j - 1];
+        }
+      }
+      raw_buffer = swapped_buffer;
+    }
+  }
+
   if (strcmp(type, "float") == 0)
     result = type_convert_float(raw_buffer, buf_len, type_len);
   else if (strcmp(type, "int") == 0)
