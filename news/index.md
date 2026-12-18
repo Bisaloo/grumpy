@@ -4,6 +4,8 @@
 
 ## grumpy 1.0.0
 
+CRAN release: 2026-12-03
+
 ### Bug fixes
 
 - grumpy no longer errors with an obscure error on large headers. This

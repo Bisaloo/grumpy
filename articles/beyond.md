@@ -85,7 +85,7 @@ size_npy <- file.info(f_npy)$size
 size_zarr
 ```
 
-    [1] 80576
+    [1] 80479
 
 ``` r
 
@@ -94,7 +94,7 @@ size_npy
 
     [1] 4000128
 
-**Without compression**, the equivalent Zarr data is thus 80.6 kB on
+**Without compression**, the equivalent Zarr data is thus 80.5 kB on
 disk, so 50 times smaller than the `.npy` file (4 MB). We could also use
 compression to further reduce the size of the Zarr file on disk, but
 this is out of scope for this vignette.
@@ -121,8 +121,8 @@ bench::mark(
     # A tibble: 2 × 6
       expression      min   median `itr/sec` mem_alloc `gc/sec`
       <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-    1 grumpy       1.26ms   4.13ms      277.    7.76MB     78.1
-    2 zarr         3.42ms   3.57ms      279.     4.3MB     24.3
+    1 grumpy       1.47ms   4.42ms      276.    7.76MB     77.8
+    2 zarr         3.19ms   4.45ms      231.    4.47MB     20.1
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory
@@ -156,21 +156,21 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] reticulate_1.47.0 Rarr_2.3.10       grumpy_1.0.0.9000
+    [1] reticulate_1.48.0 Rarr_2.3.18       grumpy_1.0.0.9000
 
     loaded via a namespace (and not attached):
      [1] Matrix_1.7-6        jsonlite_2.0.0      compiler_4.6.2
      [4] crayon_1.5.3        Rcpp_1.1.2          IRanges_2.46.0
      [7] png_0.1-9           yaml_2.3.12         fastmap_1.2.0
     [10] lattice_0.23-1      here_1.0.2          R6_2.6.1
-    [13] S4Arrays_1.12.1     generics_0.1.4      curl_8.2.0
+    [13] S4Arrays_1.12.1     generics_0.1.4      curl_8.3.0
     [16] httr2_1.3.0         knitr_1.52          BiocGenerics_0.58.1
-    [19] tibble_3.3.1        paws.storage_0.11.0 rprojroot_2.1.1
+    [19] tibble_3.3.1        paws.storage_0.11.0 rprojroot_2.1.2
     [22] pillar_1.11.1       paws.common_0.9.0   R.utils_2.13.0
     [25] rlang_1.3.0         utf8_1.2.6          xfun_0.63
     [28] otel_0.3.0          cli_3.6.6           withr_3.0.3
     [31] magrittr_2.0.5      digest_0.6.39       grid_4.6.2
-    [34] rappdirs_0.3.4      lifecycle_1.0.5     vctrs_0.7.3
+    [34] rappdirs_0.3.4      lifecycle_1.0.5     vctrs_0.7.4
     [37] R.methodsS3_1.8.2   R.oo_1.27.1         S4Vectors_0.50.3
     [40] bench_1.1.4         evaluate_1.0.5      glue_1.8.1
     [43] abind_1.4-8         stats4_4.6.2        profmem_0.7.0
