@@ -45,6 +45,13 @@ np.save("inst/extdata/test_str_unicode.npy", np.array(['¡Hola mundo!', 'Hej Vä
 np.save("inst/extdata/test_str_bytes.npy", np.array([b"foo", b"bar", b"baz", b"qux", b"hello", b"world", b"alpha", b"beta", b"gamma", b"delta", b"eps", b"zeta"], dtype="S5"))
 np.save("inst/extdata/test_str_bytes_embedded_nul.npy", np.array([b"ab\x00cd"], dtype="S5"))
 np.save("inst/extdata/test_str_singlefield.npy", np.array([(1,), (2,)], dtype=[("a", "<i4")]))
+np.save(
+    "inst/extdata/test_subarray.npy",
+    np.array(
+        [(1, [1.0, 2.0]), (2, [3.0, 4.0])],
+        dtype=[("id", "<i4"), ("v", "<f8", (2,))],
+    ),
+)
 
 # Structured array with nested structured field
 inner_dtype = np.dtype([("x", "float64"), ("y", "float64")])
