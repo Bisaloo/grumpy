@@ -96,7 +96,7 @@ read_npy <- function(file, lazy = FALSE, ...) {
   }
   header <- parse_npy_descr(readBin(con, "raw", n = header_len))
 
-  if (any(header$base_type == "py_object")) {
+  if (any(unlist(header$base_type) == "py_object")) {
     stop(
       "This file contains a Python object array. ",
       "Reading .npy files with Python object arrays is not supported. ",
@@ -195,16 +195,16 @@ parse_npy_descr <- function(bytes) {
 
 #' Parse a NumPy Array-protocol type string
 #'
-#' @param descr A NumPy dtype description string, or a list of such strings for
-#'   structured dtypes
+#' @param descr A NumPy dtype description string, or a list of field
+#'   descriptions for structured dtypes
 #'
 #' @returns A list containing the parsed data type information, including the
 #'   base type, the number of bytes, and the endianness
 #'
 #' @details
-#' If a `list` is passed to `descr`, each element can be of length 1, or of
-#' length 2 in which case the first element corresponds to the name of the field
-#' and the second to its dtype.
+#' If a `list` is passed to `descr`, each element must contain a field name and
+#' its dtype. Nested structured dtypes are supported. Subarray fields, specified
+#' with a third element giving the field shape, are not supported.
 #'
 #' @export
 #'
@@ -326,7 +326,8 @@ convert_bytes_to_array <- function(
     n_records <- prod(shape)
 
     # Byte offset of each field within one record
-    field_start <- c(0L, cumsum(size[-length(size)]))
+    field_size <- vapply(size, function(x) sum(unlist(x)), integer(1L))
+    field_start <- c(0L, cumsum(field_size[-length(field_size)]))
 
     # Convert each field via strided index extraction
     res_fields <- vector("list", length(what)) |> setNames(names(what))
@@ -336,17 +337,22 @@ convert_bytes_to_array <- function(
         by = record_size,
         length.out = n_records
       )
-      idx <- rep(starts, each = size[[i]]) +
+      idx <- rep(starts, each = field_size[[i]]) +
         # Better than seq_len() - 1L because we get (and keep) a compact ALTREP
         # sequence.
-        seq.int(from = 0L, by = 1L, length.out = size[[i]])
+        seq.int(from = 0L, by = 1L, length.out = field_size[[i]])
+      field_shape <- if (is.list(what[[i]])) n_records else NULL
       res_fields[[i]] <- convert_bytes_to_array(
         bytes[idx],
         what = what[[i]],
-        shape = NULL,
+        shape = field_shape,
         size = size[[i]],
-        endian = endian[[i]]
+        endian = endian[[i]],
+        order = "F"
       )
+      if (is.list(what[[i]])) {
+        dim(res_fields[[i]]) <- NULL
+      }
     }
 
     # Final list-transpose

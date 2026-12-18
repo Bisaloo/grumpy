@@ -54,12 +54,37 @@ py_tuple_to_r_c <- function(tuple, type = c("numeric", "character")) {
   parts
 }
 
-# "[('a', '<i8'), ('b', '<f4')]" -> list(c("a", "<i8"), c("b", "<f4"))
+# Parse a tuple without flattening nested lists or tuples.
+py_tuple_to_r_list <- function(tuple) {
+  tuple |>
+    remove_surround("(", ")") |>
+    py_split_top_level() |>
+    lapply(py_dtype_value_to_r)
+}
+
+py_dtype_value_to_r <- function(x) {
+  x <- trimws(x)
+  if (startsWith(x, "[")) {
+    return(py_list_to_r_list(x))
+  }
+  if (startsWith(x, "(")) {
+    return(py_tuple_to_r_list(x))
+  }
+  if (startsWith(x, "'")) {
+    return(remove_surround(x, "'", "'"))
+  }
+  if (startsWith(x, '"')) {
+    return(remove_surround(x, '"', '"'))
+  }
+  x
+}
+
+# "[('a', '<i8'), ('b', '<f4')]" -> list(list("a", "<i8"), list("b", "<f4"))
 py_list_to_r_list <- function(lst) {
   lst |>
     remove_surround("[", "]") |>
     py_split_top_level() |>
-    lapply(py_tuple_to_r_c, type = "character")
+    lapply(py_tuple_to_r_list)
 }
 
 # Strip `start` and `end` from the ends of `x`, when present

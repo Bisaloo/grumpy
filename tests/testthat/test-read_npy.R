@@ -248,16 +248,15 @@ test_that("big endian files work", {
 })
 
 test_that("nested structured arrays work", {
-  skip("Not implemented yet")
   system.file("extdata", "test_nested_structured.npy", package = "grumpy") |>
     read_npy() |>
     expect_no_condition() |>
     expect_identical(
       array(
         list(
-          list(1L, list(0.0, 1.0), "A"),
-          list(2L, list(1.5, -1.5), "B"),
-          list(3L, list(-2.0, 3.0), "C")
+          list(id = 1L, coords = list(x = 0.0, y = 1.0), label = "A"),
+          list(id = 2L, coords = list(x = 1.5, y = -1.5), label = "B"),
+          list(id = 3L, coords = list(x = -2.0, y = 3.0), label = "C")
         ),
         dim = 3L
       )
