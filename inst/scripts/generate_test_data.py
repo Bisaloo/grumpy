@@ -1,5 +1,7 @@
+import io
 import numpy as np
 import struct
+import zipfile
 
 # Integer types
 np.save("inst/extdata/test_int32.npy", np.arange(1, 13, dtype="int32"))
@@ -77,6 +79,39 @@ np.savez(
     x=np.array([1, 2, 3], dtype="int32"),
     y=np.array([4.0, 5.0, 6.0], dtype="float64"),
 )
+
+# NPZ edge cases. See https://github.com/Bisaloo/grumpy/issues/39
+
+
+def npy_bytes(array):
+    buffer = io.BytesIO()
+    np.save(buffer, array, allow_pickle=False)
+    return buffer.getvalue()
+
+
+np.savez("inst/extdata/test_npz_empty.npz")
+with zipfile.ZipFile(
+    "inst/extdata/test_npz_extra.npz", "w", compression=zipfile.ZIP_DEFLATED
+) as archive:
+    archive.writestr("x.npy", npy_bytes(np.arange(3, dtype="int32")))
+    archive.writestr("README.txt", "hi")
+payload = npy_bytes(np.arange(3, dtype="int32"))
+for name in ["corrupt", "trailing_corrupt"]:
+    contents = payload + b"extra" * (name == "trailing_corrupt")
+    path = f"inst/extdata/test_npz_{name}.npz"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("x.npy", contents)
+    with open(path, "r+b") as archive:
+        data = archive.read()
+        archive.seek(data.index(contents))
+        archive.write(contents[:-1] + b"X")
+
+with zipfile.ZipFile("inst/extdata/test_npz_invalid.npz", "w") as archive:
+    archive.writestr("x.npy", payload)
+    archive.writestr("notes.npy", b"this is not an npy")
+with zipfile.ZipFile("inst/extdata/test_npz_duplicate.npz", "w") as archive:
+    archive.writestr("x.npy", payload)
+    archive.writestr("x.npy", npy_bytes(np.array([7, 8, 9], dtype="int32")))
 
 # Large header (long structured dtype)
 dt = np.dtype([("f%05d" % i, "<i4") for i in range(2500)])

@@ -11,13 +11,18 @@ read_npz(file, arrays = NULL)
 
 \item{arrays}{Optional character vector of array names or numeric vector of
 indices to read from the \code{.npz} file. If \code{NULL} (the default), all arrays
-are read.}
+are read. An empty vector returns an empty named list.}
 }
 \value{
 A named list of arrays containing the data from the \code{.npz} file
 }
 \description{
 Read a \code{.npz} file
+}
+\details{
+Only members whose names end in \code{.npy} are read; other members are
+ignored. Duplicate array names and members with invalid CRC-32 checksums
+return an error.
 }
 \examples{
 read_npz(
