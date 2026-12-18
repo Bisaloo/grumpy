@@ -5,6 +5,7 @@
   didn't match platform endianness. The expectation is that most, if not all,
   files and platforms use little-endianness today.
 * `read_npy()` now supports nested structured data types and returns a clear error for unsupported subarray fields instead of reading them incorrectly (#37).
+* `read_npz()` now validates member CRC-32 checksums, ignores non-`.npy` members, handles empty archives and selections, and rejects duplicate array names (#39).
 
 # grumpy 1.0.0
 
