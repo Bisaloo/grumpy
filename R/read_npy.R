@@ -324,7 +324,7 @@ convert_bytes_to_array <- function(
     n_records <- prod(shape)
 
     # Byte offset of each field within one record
-    field_start <- c(0L, cumsum(size)[-length(size)])
+    field_start <- c(0L, cumsum(size[-length(size)]))
 
     # Convert each field via strided index extraction
     res_fields <- vector("list", length(what)) |> setNames(names(what))
