@@ -60,14 +60,19 @@ to decode them in plain language):
 
 - structured data types (record arrays). Each element of the array is a
   combination of multiple fields, which can be of different data types.
+  Single-field records and nested records are supported.
+
+Structured arrays are returned as arrays of named lists, with field
+names preserved at every nesting level. Converting these records to a
+`data.frame` or another tabular representation is left to the user.
 
 > **Caveats**
 >
 > - `i8`, `u4` and `u8` data types are currently limited to the maximum
 >   value of `int32`. Larger values are set to `NA_integer_`. Future
 >   plans are laid out in https://github.com/Bisaloo/grumpy/issues/13.
-> - structured data type supports only one level of nesting and no
->   array-cells for now.
+> - Subarray fields in structured data types, such as
+>   `("v", "<f8", (2,))`, are not supported and return an error.
 > - `f2` (half-precision floating point) is read as `f4`
 >   (single-precision floating point). No effort is made to evaluate
 >   whether the values in the original `f2` array can be represented in

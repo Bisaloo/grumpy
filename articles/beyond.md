@@ -121,8 +121,8 @@ bench::mark(
     # A tibble: 2 × 6
       expression      min   median `itr/sec` mem_alloc `gc/sec`
       <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-    1 grumpy       2.29ms   6.59ms      183.    7.76MB     51.7
-    2 zarr         5.05ms   7.34ms      138.    4.47MB     12.0
+    1 grumpy       1.27ms   4.36ms      285.    7.77MB     80.3
+    2 zarr         2.79ms   4.42ms      237.    4.47MB     20.6
 
 There is a small time penalty for reading the Zarr file, since the
 various chunks need to be read and concatenated together, but the memory
@@ -167,7 +167,7 @@ sessionInfo()
     [16] httr2_1.3.0         knitr_1.52          BiocGenerics_0.58.1
     [19] tibble_3.3.1        paws.storage_0.11.0 rprojroot_2.1.2
     [22] pillar_1.11.1       paws.common_0.9.0   R.utils_2.13.0
-    [25] rlang_1.3.0         utf8_1.2.6          xfun_0.63
+    [25] rlang_1.3.0         utf8_1.2.6          xfun_0.64
     [28] otel_0.3.0          cli_3.6.6           withr_3.0.3
     [31] magrittr_2.0.5      digest_0.6.39       grid_4.6.2
     [34] rappdirs_0.3.4      lifecycle_1.0.5     vctrs_0.7.4

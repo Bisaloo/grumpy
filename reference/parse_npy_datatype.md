@@ -12,7 +12,7 @@ parse_npy_datatype(descr)
 
 - descr:
 
-  A NumPy dtype description string, or a list of such strings for
+  A NumPy dtype description string, or a list of field descriptions for
   structured dtypes
 
 ## Value
@@ -22,9 +22,10 @@ type, the number of bytes, and the endianness
 
 ## Details
 
-If a `list` is passed to `descr`, each element can be of length 1, or of
-length 2 in which case the first element corresponds to the name of the
-field and the second to its dtype.
+If a `list` is passed to `descr`, each element must contain a field name
+and its dtype. Nested structured dtypes are supported. Subarray fields,
+specified with a third element giving the field shape, are not
+supported.
 
 ## Examples
 
@@ -53,13 +54,36 @@ parse_npy_datatype("|b1")
 # named "r", "g" and "b".
 parse_npy_datatype(list(c("r", "<i8"), c("g", "<i8"), c("b", "<i8")))
 #> $base_type
-#>     r     g     b 
-#> "int" "int" "int" 
+#> $base_type$r
+#> [1] "int"
+#> 
+#> $base_type$g
+#> [1] "int"
+#> 
+#> $base_type$b
+#> [1] "int"
+#> 
 #> 
 #> $nbytes
-#> [1] 8 8 8
+#> $nbytes[[1]]
+#> [1] 8
+#> 
+#> $nbytes[[2]]
+#> [1] 8
+#> 
+#> $nbytes[[3]]
+#> [1] 8
+#> 
 #> 
 #> $endian
-#> [1] "little" "little" "little"
+#> $endian[[1]]
+#> [1] "little"
+#> 
+#> $endian[[2]]
+#> [1] "little"
+#> 
+#> $endian[[3]]
+#> [1] "little"
+#> 
 #> 
 ```

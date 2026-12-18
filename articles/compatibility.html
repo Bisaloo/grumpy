@@ -100,15 +100,16 @@
 <li><p><code>&gt;u4</code></p></li>
 <li><p><code>&lt;u8</code></p></li>
 <li><p><code>&gt;u8</code></p></li>
-<li><p>structured data types (record arrays). Each element of the array is a combination of multiple fields, which can be of different data types.</p></li>
+<li><p>structured data types (record arrays). Each element of the array is a combination of multiple fields, which can be of different data types. Single-field records and nested records are supported.</p></li>
 </ul>
+<p>Structured arrays are returned as arrays of named lists, with field names preserved at every nesting level. Converting these records to a <code>data.frame</code> or another tabular representation is left to the user.</p>
 <div>
 <blockquote>
 <p><strong>Caveats</strong></p>
 <ul>
 <li>
 <code>i8</code>, <code>u4</code> and <code>u8</code> data types are currently limited to the maximum value of <code>int32</code>. Larger values are set to <code>NA_integer_</code>. Future plans are laid out in https://github.com/Bisaloo/grumpy/issues/13.</li>
-<li>structured data type supports only one level of nesting and no array-cells for now.</li>
+<li>Subarray fields in structured data types, such as <code>("v", "&lt;f8", (2,))</code>, are not supported and return an error.</li>
 <li>
 <code>f2</code> (half-precision floating point) is read as <code>f4</code> (single-precision floating point). No effort is made to evaluate whether the values in the original <code>f2</code> array can be represented in <code>f4</code> without loss of precision.</li>
 </ul>

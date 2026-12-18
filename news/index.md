@@ -7,6 +7,10 @@
   improving performance in the rare case where file endianness didn’t
   match platform endianness. The expectation is that most, if not all,
   files and platforms use little-endianness today.
+- [`read_npy()`](https://hugogruson.fr/grumpy/reference/read_npy.md) now
+  supports nested structured data types and returns a clear error for
+  unsupported subarray fields instead of reading them incorrectly
+  ([\#37](https://github.com/Bisaloo/grumpy/issues/37)).
 
 ## grumpy 1.0.0
 
