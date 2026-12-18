@@ -41,7 +41,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="grumpy-development-version">grumpy (development version)<a class="anchor" aria-label="anchor" href="#grumpy-development-version"></a></h2>
-</div>
+<ul><li>
+<code><a href="../reference/convert_bytes_to_array.html">convert_bytes_to_array()</a></code> now swaps non-native-endian bytes in C, reducing memory use and improving performance in the rare case where file endianness didn’t match platform endianness. The expectation is that most, if not all, files and platforms use little-endianness today.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="grumpy-100">grumpy 1.0.0<a class="anchor" aria-label="anchor" href="#grumpy-100"></a></h2><p class="text-muted">CRAN release: 2026-12-03</p>
 <div class="section level3">
