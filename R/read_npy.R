@@ -219,6 +219,12 @@ parse_npy_datatype <- function(descr) {
   if (is.list(descr)) {
     # structured data type
     types <- lapply(descr, function(field) {
+      if (length(field) > 2L) {
+        stop(
+          "Subarray fields in structured data types are not supported.",
+          call. = FALSE
+        )
+      }
       parse_npy_datatype(field[[2L]])
     })
     nms <- vapply(

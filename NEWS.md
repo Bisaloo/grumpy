@@ -4,7 +4,7 @@
   memory use and improving performance in the rare case where file endianness
   didn't match platform endianness. The expectation is that most, if not all,
   files and platforms use little-endianness today.
-* `read_npy()` now supports nested structured data types
+* `read_npy()` now supports nested structured data types and returns a clear error for unsupported subarray fields instead of reading them incorrectly (#37).
 
 # grumpy 1.0.0
 

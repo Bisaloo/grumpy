@@ -286,6 +286,12 @@ test_that("structured arrays work", {
     )
 })
 
+test_that("subarray fields give a clear error", {
+  # https://github.com/Bisaloo/grumpy/issues/37
+  f <- system.file("extdata", "test_subarray.npy", package = "grumpy")
+  expect_snapshot(error = TRUE, read_npy(f))
+})
+
 test_that("single-field structured arrays work", {
   # https://github.com/Bisaloo/grumpy/issues/37
   system.file("extdata", "test_str_singlefield.npy", package = "grumpy") |>
