@@ -3,7 +3,7 @@
 #include "altrep_mmap.h"
 
 static const R_CallMethodDef callMethods[] = {
-  {"type_convert", (DL_FUNC) &type_convert, 5},
+  {"type_convert", (DL_FUNC) &type_convert, 6},
   {"grumpy_make_mmap_raw", (DL_FUNC) &grumpy_make_mmap_raw, 3},
   {NULL, NULL, 0}
 };

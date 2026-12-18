@@ -379,21 +379,18 @@ convert_bytes_to_array <- function(
     bytes <- bytes[ind]
   }
 
-  if (order == "C") {
-    shape <- rev(shape)
+  if (order == "C" && length(shape) == 0L) {
+    stop("invalid first argument, must be an array", call. = FALSE)
   }
-  res <- .Call(
+
+  .Call(
     C_type_convert,
     bytes,
     what,
     size,
     shape,
     endian,
+    order == "C",
     PACKAGE = "grumpy"
   )
-  if (order == "C") {
-    res <- aperm(res)
-  }
-
-  return(res)
 }
