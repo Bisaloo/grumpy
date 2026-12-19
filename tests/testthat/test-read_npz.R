@@ -41,6 +41,7 @@ test_that("read_npz() handles empty archives and selections", {
   f <- system.file("extdata", "test.npz", package = "grumpy")
   for (arrays in list(character(0L), integer(0L), numeric(0L), 0, 0L)) {
     expect_identical(read_npz(f, arrays = arrays), empty)
+    expect_identical(read_npz(f, arrays = arrays, check_crc = TRUE), empty)
   }
 })
 
@@ -49,9 +50,15 @@ test_that("read_npz() ignores non-array members", {
   expect_identical(read_npz(f), list(x = array(0L:2L, dim = 3L)))
 })
 
-test_that("read_npz() validates complete members", {
+test_that("read_npz() validates complete members when requested", {
   for (name in c("corrupt", "trailing_corrupt")) {
-    expect_error(read_npz(npz_file(name)), "archive is corrupted", fixed = TRUE)
+    f <- npz_file(name)
+    expect_no_error(read_npz(f))
+    expect_error(
+      read_npz(f, check_crc = TRUE),
+      "archive is corrupted",
+      fixed = TRUE
+    )
   }
 })
 
