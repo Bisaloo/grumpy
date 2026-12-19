@@ -39,7 +39,10 @@
 #' )
 read_npy <- function(file, lazy = FALSE, ...) {
   chkDots(...)
+  read_npy_impl(file, lazy = lazy)
+}
 
+read_npy_impl <- function(file, lazy = FALSE, name = file) {
   if (is.character(file)) {
     if (!file.exists(file)) {
       stop("File does not exist: ", file, call. = FALSE)
@@ -66,7 +69,7 @@ read_npy <- function(file, lazy = FALSE, ...) {
   # Read the header
   magic_string <- readBin(con, "raw", n = 6L)
   if (!identical(magic_string, charToRaw("\x93NUMPY"))) {
-    stop("Not a valid .npy file: ", file, call. = FALSE)
+    stop("Not a valid .npy file: ", name, call. = FALSE)
   }
 
   format_version <- readBin(
@@ -126,7 +129,7 @@ read_npy <- function(file, lazy = FALSE, ...) {
     # See https://github.com/Bisaloo/grumpy/issues/35
     stop(
       "Failed to read the expected number of bytes from the .npy file: ",
-      file,
+      name,
       call. = FALSE
     )
   }
