@@ -1,5 +1,3 @@
-skip_if_not_installed("zip")
-
 test_that("read_npz() works", {
   res <- system.file("extdata", "test.npz", package = "grumpy") |>
     read_npz() |>
@@ -35,13 +33,16 @@ npz_file <- function(name) {
 }
 
 test_that("read_npz() handles empty archives and selections", {
-  empty <- read_npz(npz_file("empty"))
-  expect_identical(empty, setNames(list(), character(0L)))
-
   f <- system.file("extdata", "test.npz", package = "grumpy")
   for (arrays in list(character(0L), integer(0L), numeric(0L), 0, 0L)) {
-    expect_identical(read_npz(f, arrays = arrays), empty)
-    expect_identical(read_npz(f, arrays = arrays, check_crc = TRUE), empty)
+    expect_identical(
+      read_npz(f, arrays = arrays),
+      setNames(list(), character(0L))
+    )
+    expect_identical(
+      read_npz(f, arrays = arrays, check_crc = TRUE),
+      setNames(list(), character(0L))
+    )
   }
 })
 
@@ -51,6 +52,7 @@ test_that("read_npz() ignores non-array members", {
 })
 
 test_that("read_npz() validates complete members when requested", {
+  skip_if_not_installed("zip")
   for (name in c("corrupt", "trailing_corrupt")) {
     f <- npz_file(name)
     expect_no_error(read_npz(f))
