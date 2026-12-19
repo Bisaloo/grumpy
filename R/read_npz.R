@@ -4,12 +4,15 @@
 #' @param arrays Optional character vector of array names or numeric vector of
 #'   indices to read from the `.npz` file. If `NULL` (the default), all arrays
 #'   are read. An empty vector returns an empty named list.
+#' @param check_crc If `TRUE`, validate the CRC-32 checksum of each selected
+#'   member. This extracts members to temporary files and is slower than the
+#'   default streaming behavior. Defaults to `FALSE`.
 #'
 #' @return A named list of arrays containing the data from the `.npz` file
 #'
 #' @details Only members whose names end in `.npy` are read; other members are
-#'   ignored. Duplicate array names and members with invalid CRC-32 checksums
-#'   return an error.
+#'   ignored. Duplicate array names return an error. If `check_crc = TRUE`,
+#'   members with invalid CRC-32 checksums also return an error.
 #'
 #' @importFrom stats setNames
 #'
@@ -25,7 +28,7 @@
 #'   arrays = "x"
 #' )
 #'
-read_npz <- function(file, arrays = NULL) {
+read_npz <- function(file, arrays = NULL, check_crc = FALSE) {
   if (!requireNamespace("zip", quietly = TRUE)) {
     stop("The 'zip' package is required to read .npz files", call. = FALSE)
   }
@@ -56,14 +59,19 @@ read_npz <- function(file, arrays = NULL) {
     )
   }
 
-  exdir <- tempfile("grumpy-")
-  on.exit(unlink(exdir, recursive = TRUE))
+  members <- paste0(to_extract, ".npy", recycle0 = TRUE)
+  if (check_crc) {
+    exdir <- tempfile("grumpy-")
+    on.exit(unlink(exdir, recursive = TRUE))
+    paths <- zip::unzip(file, files = members, exdir = exdir)$path
+    result <- lapply(paths, read_npy)
+  } else {
+    result <- lapply(members, function(name) {
+      con <- unz(file, name, "rb")
+      on.exit(close(con))
+      read_npy_impl(con, name = name)
+    })
+  }
 
-  paths <- zip::unzip(
-    file,
-    files = paste0(to_extract, ".npy", recycle0 = TRUE),
-    exdir = exdir
-  )$path
-  lapply(paths, read_npy) |>
-    setNames(to_extract)
+  setNames(result, to_extract)
 }
