@@ -29,15 +29,14 @@
 #' )
 #'
 read_npz <- function(file, arrays = NULL, check_crc = FALSE) {
-  if (!requireNamespace("zip", quietly = TRUE)) {
-    stop("The 'zip' package is required to read .npz files", call. = FALSE)
-  }
   if (!file.exists(file)) {
     stop("File does not exist: ", file, call. = FALSE)
   }
 
-  files <- grep("\\.npy$", zip::zip_list(file)$filename, value = TRUE)
-  all_arrays <- sub("\\.npy$", "", files)
+  all_files <- utils::unzip(file, list = TRUE)$Name
+  all_arrays <- all_files[endsWith(all_files, ".npy")]
+  # Drop extension, faster than sub() call
+  all_arrays <- substr(all_arrays, 1, nchar(all_arrays) - 4)
 
   to_extract <- arrays %||% all_arrays
   if (is.numeric(to_extract)) {
@@ -61,6 +60,9 @@ read_npz <- function(file, arrays = NULL, check_crc = FALSE) {
 
   members <- paste0(to_extract, ".npy", recycle0 = TRUE)
   if (check_crc) {
+    if (!requireNamespace("zip", quietly = TRUE)) {
+      stop("The 'zip' package is required to read .npz files", call. = FALSE)
+    }
     exdir <- tempfile("grumpy-")
     on.exit(unlink(exdir, recursive = TRUE))
     paths <- zip::unzip(file, files = members, exdir = exdir)$path
