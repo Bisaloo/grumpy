@@ -4,7 +4,7 @@
 \alias{read_npz}
 \title{Read a \code{.npz} file}
 \usage{
-read_npz(file, arrays = NULL)
+read_npz(file, arrays = NULL, check_crc = FALSE)
 }
 \arguments{
 \item{file}{Path to the \code{.npz} file}
@@ -12,6 +12,10 @@ read_npz(file, arrays = NULL)
 \item{arrays}{Optional character vector of array names or numeric vector of
 indices to read from the \code{.npz} file. If \code{NULL} (the default), all arrays
 are read. An empty vector returns an empty named list.}
+
+\item{check_crc}{If \code{TRUE}, validate the CRC-32 checksum of each selected
+member. This extracts members to temporary files and is slower than the
+default streaming behavior. Defaults to \code{FALSE}.}
 }
 \value{
 A named list of arrays containing the data from the \code{.npz} file
@@ -21,8 +25,8 @@ Read a \code{.npz} file
 }
 \details{
 Only members whose names end in \code{.npy} are read; other members are
-ignored. Duplicate array names and members with invalid CRC-32 checksums
-return an error.
+ignored. Duplicate array names return an error. If \code{check_crc = TRUE},
+members with invalid CRC-32 checksums also return an error.
 }
 \examples{
 read_npz(
