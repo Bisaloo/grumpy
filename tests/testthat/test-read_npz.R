@@ -39,6 +39,7 @@ test_that("read_npz() handles empty archives and selections", {
       read_npz(f, arrays = arrays),
       setNames(list(), character(0L))
     )
+    skip_if_not_installed("zip")
     expect_identical(
       read_npz(f, arrays = arrays, check_crc = TRUE),
       setNames(list(), character(0L))
