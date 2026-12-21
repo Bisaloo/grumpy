@@ -8,7 +8,7 @@
 #'   warning) otherwise. Defaults to `FALSE`.
 #' @param ... Ignored. Reserved for future use.
 #'
-#' @returns An array containing the data from the `.npy` file
+#' @returns An array or scalar containing the data from the `.npy` file
 #'
 #' @export
 #'
@@ -401,7 +401,7 @@ convert_bytes_to_array <- function(
     endian,
     PACKAGE = "grumpy"
   )
-  if (order == "C") {
+  if (is.array(res) && order == "C") {
     res <- aperm(res)
   }
 

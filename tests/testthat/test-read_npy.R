@@ -331,11 +331,16 @@ test_that("fortran order arrays work", {
     expect_identical(matrix(0L:11L, nrow = 3L, ncol = 4L, byrow = TRUE))
 })
 
-test_that("scalar or empty arrays work", {
-  system.file("extdata", "test_scalar.npy", package = "grumpy") |>
+test_that("single element, scalar or empty arrays work", {
+  system.file("extdata", "test_single.npy", package = "grumpy") |>
     read_npy() |>
     expect_no_condition() |>
     expect_identical(array(42.0))
+
+  system.file("extdata", "test_scalar.npy", package = "grumpy") |>
+    read_npy() |>
+    expect_no_condition() |>
+    expect_identical(5.59)
 
   system.file("extdata", "test_empty.npy", package = "grumpy") |>
     read_npy() |>
