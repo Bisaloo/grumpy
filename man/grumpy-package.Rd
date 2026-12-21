@@ -6,7 +6,7 @@
 \alias{grumpy-package}
 \title{grumpy: Read 'NumPy' '.npy' and '.npz' Files}
 \description{
-Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. All data types supported by 'NumPy', with all sizes (converted internally to R native size), both C and 'Fortran' order, and any shape, up to an arbitrary number of dimensions, are supported.
+Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. Most data types supported by 'NumPy', with all sizes (converted internally to R native size), both C and 'Fortran' order, and any shape, up to an arbitrary number of dimensions, are supported.
 }
 \seealso{
 Useful links:
@@ -28,7 +28,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item German Network for Bioinformatics Infrastructure - de.NBI [funder]
+  \item German Network for Bioinformatics Infrastructure - de.NBI (ROR: 01vmpm840, \verb{https://ror.org/01vmpm840}) [funder]
 }
 
 }

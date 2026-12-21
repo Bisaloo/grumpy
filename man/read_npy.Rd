@@ -11,17 +11,29 @@ read_npy(file, lazy = FALSE, ...)
 
 \item{lazy}{If \code{TRUE}, and \code{file} is a path (not a connection), the data
 payload is memory-mapped rather than read into memory upfront via
-\code{\link[=readBin]{readBin()}}. This limits the number of copies in memory when the npy file
-contains types native to R. Requires a POSIX platform; ignored (with a
-warning) otherwise. Defaults to \code{FALSE}.}
+\code{\link[=readBin]{readBin()}}. This limits the number of copies in memory when reading (see
+details). Requires a POSIX platform. Ignored (with a warning) otherwise.
+Defaults to \code{FALSE}.}
 
 \item{...}{Ignored. Reserved for future use.}
 }
 \value{
-An array containing the data from the \code{.npy} file
+An array or scalar containing the data from the \code{.npy} file
 }
 \description{
 Read a \code{.npy} file
+}
+\details{
+When \code{lazy = TRUE}:
+\itemize{
+\item if the \code{.npy} file contains types native to R (i.e., \code{int32}, \code{float64}),
+no extra copy is needed and the payload is directly read as an R vector,
+meaning that peak memory matches approximately the final object size.
+\item if the \code{.npy} file contains types without a native representation in R, a
+conversion to a native type is still transiently required in the C code,
+and peak memory is still higher than the final object size, but lower than
+with \code{lazy = FALSE}.
+}
 }
 \examples{
 # Array of integers. NumPy "<i4" dtype
