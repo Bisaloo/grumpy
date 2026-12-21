@@ -34,7 +34,6 @@ Structured arrays are returned as arrays of named lists, with field names preser
 ::: {.callout-tip title="Caveats"}
 
 - Subarray fields in structured data types, such as `("v", "<f8", (2,))`, are not supported and return an error.
-- `f2` (half-precision floating point) is read as `f4` (single-precision floating point). No effort is made to evaluate whether the values in the original `f2` array can be represented in `f4` without loss of precision.
 
 :::
 
