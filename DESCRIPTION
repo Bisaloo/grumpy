@@ -9,7 +9,7 @@ Authors@R: c(
     person("German Network for Bioinformatics Infrastructure - de.NBI", role = "fnd",
            comment = c(ROR = "01vmpm840"))
     )
-Description: Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. All data types supported
+Description: Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. Most data types supported
     by 'NumPy', with all sizes (converted internally to R native size), both C and 'Fortran' order,
     and any shape, up to an arbitrary number of dimensions, are supported.
 License: MIT + file LICENSE
