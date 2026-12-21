@@ -25,7 +25,7 @@ There is currently no dependency, and no new dependency should be added unless i
 
 ## Outputs
 
-- The output of `read_npy()` is always an array (i.e., `is.array()` is `TRUE`), even for structured datatypes. This is to keep the output consistent and as conceptually close as possible to the original NumPy array.
+- The output of `read_npy()` is an array (i.e., `is.array()` is `TRUE`), even for structured datatypes, or a scalar. This is to keep the output consistent and as conceptually close as possible to the original NumPy array.
 - The output of `read_npz()` is always a named list of arrays, even if the `.npz` file contains only one array. A stable output type is important for downstream analysis.
 
 # FAQ

@@ -37,7 +37,10 @@ np.save("inst/extdata/test_3d.npy", np.arange(24, dtype="int32").reshape(2, 3, 4
 np.save("inst/extdata/test_fortran.npy", np.asfortranarray(np.arange(12, dtype="int32").reshape(3, 4)))
 
 # Single element
-np.save("inst/extdata/test_scalar.npy", np.array([42.0], dtype="float32"))
+np.save("inst/extdata/test_single.npy", np.array([42.0], dtype="float32"))
+
+# Scalar
+np.save("inst/extdata/test_scalar.npy", np.float64(5.59))
 
 # Empty array
 np.save("inst/extdata/test_empty.npy", np.array([], dtype="float32"))
