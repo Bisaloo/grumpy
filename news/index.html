@@ -45,6 +45,8 @@
 <code><a href="../reference/convert_bytes_to_array.html">convert_bytes_to_array()</a></code> now swaps non-native-endian bytes in C, reducing memory use and improving performance in the rare case where file endianness didn’t match platform endianness. The expectation is that most, if not all, files and platforms use little-endianness today.</li>
 <li>
 <code><a href="../reference/read_npy.html">read_npy()</a></code> now supports nested structured data types and returns a clear error for unsupported subarray fields instead of reading them incorrectly (<a href="https://github.com/Bisaloo/grumpy/issues/37" class="external-link">#37</a>).</li>
+<li>
+<code><a href="../reference/read_npz.html">read_npz()</a></code> gains optional CRC-32 validation with <code>check_crc = TRUE</code>, ignores non-<code>.npy</code> members, handles empty archives and selections, and rejects duplicate array names (<a href="https://github.com/Bisaloo/grumpy/issues/39" class="external-link">#39</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="grumpy-100">grumpy 1.0.0<a class="anchor" aria-label="anchor" href="#grumpy-100"></a></h2><p class="text-muted">CRAN release: 2026-12-03</p>

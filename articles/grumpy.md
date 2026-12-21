@@ -65,7 +65,8 @@ a similar interface to read `.npz` files, which are compressed archives
 of multiple `.npy` files. By default,
 [`read_npz()`](https://hugogruson.fr/grumpy/reference/read_npz.md) will
 read all arrays in the archive, but users can also specify a subset of
-arrays to read by providing their names or indices.
+arrays to read by providing their names or indices. Members whose names
+do not end in `.npy` are ignored.
 
 ``` r
 

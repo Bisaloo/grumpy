@@ -46,7 +46,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">read_npz</span><span class="op">(</span><span class="va">file</span>, arrays <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">read_npz</span><span class="op">(</span><span class="va">file</span>, arrays <span class="op">=</span> <span class="cn">NULL</span>, check_crc <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -60,12 +60,24 @@
 <dt id="arg-arrays">arrays<a class="anchor" aria-label="anchor" href="#arg-arrays"></a></dt>
 <dd><p>Optional character vector of array names or numeric vector of
 indices to read from the <code>.npz</code> file. If <code>NULL</code> (the default), all arrays
-are read.</p></dd>
+are read. An empty vector returns an empty named list.</p></dd>
+
+
+<dt id="arg-check-crc">check_crc<a class="anchor" aria-label="anchor" href="#arg-check-crc"></a></dt>
+<dd><p>If <code>TRUE</code>, validate the CRC-32 checksum of each selected
+member. This extracts members to temporary files and is slower than the
+default streaming behavior. Defaults to <code>FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named list of arrays containing the data from the <code>.npz</code> file</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Only members whose names end in <code>.npy</code> are read; other members are
+ignored. Duplicate array names return an error. If <code>check_crc = TRUE</code>,
+members with invalid CRC-32 checksums also return an error.</p>
     </div>
 
     <div class="section level2">

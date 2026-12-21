@@ -11,6 +11,11 @@
   supports nested structured data types and returns a clear error for
   unsupported subarray fields instead of reading them incorrectly
   ([\#37](https://github.com/Bisaloo/grumpy/issues/37)).
+- [`read_npz()`](https://hugogruson.fr/grumpy/reference/read_npz.md)
+  gains optional CRC-32 validation with `check_crc = TRUE`, ignores
+  non-`.npy` members, handles empty archives and selections, and rejects
+  duplicate array names
+  ([\#39](https://github.com/Bisaloo/grumpy/issues/39)).
 
 ## grumpy 1.0.0
 
