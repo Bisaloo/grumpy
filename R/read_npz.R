@@ -61,7 +61,11 @@ read_npz <- function(file, arrays = NULL, check_crc = FALSE) {
   members <- paste0(to_extract, ".npy", recycle0 = TRUE)
   if (check_crc) {
     if (!requireNamespace("zip", quietly = TRUE)) {
-      stop("The 'zip' package is required to read .npz files", call. = FALSE)
+      stop(
+        "The 'zip' package is required to check CRC-32 checksums.\n",
+        "Please install it with `install.packages('zip')`.",
+        call. = FALSE
+      )
     }
     exdir <- tempfile("grumpy-")
     on.exit(unlink(exdir, recursive = TRUE))
