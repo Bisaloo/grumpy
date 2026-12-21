@@ -29,6 +29,6 @@ Config/Needs/website:
     Huber-group-EMBL/Rarr,
     reticulate,
     withr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Depends: 
     R (>= 4.2.0)
