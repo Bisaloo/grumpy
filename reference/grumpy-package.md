@@ -1,6 +1,6 @@
 # grumpy: Read 'NumPy' '.npy' and '.npz' Files
 
-Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. All data
+Lightweight way to read 'NumPy' '.npy' and '.npz' files in R. Most data
 types supported by 'NumPy', with all sizes (converted internally to R
 native size), both C and 'Fortran' order, and any shape, up to an
 arbitrary number of dimensions, are supported.
@@ -30,4 +30,5 @@ Authors:
 
 Other contributors:
 
-- German Network for Bioinformatics Infrastructure - de.NBI \[funder\]
+- German Network for Bioinformatics Infrastructure - de.NBI (ROR:
+  01vmpm840, `https://ror.org/01vmpm840`) \[funder\]

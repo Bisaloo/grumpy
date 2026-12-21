@@ -33,10 +33,10 @@ improvement.
 
 - The output of
   [`read_npy()`](https://hugogruson.fr/grumpy/reference/read_npy.md) is
-  always an array (i.e.,
-  [`is.array()`](https://rdrr.io/r/base/array.html) is `TRUE`), even for
-  structured datatypes. This is to keep the output consistent and as
-  conceptually close as possible to the original NumPy array.
+  an array (i.e., [`is.array()`](https://rdrr.io/r/base/array.html) is
+  `TRUE`), even for structured datatypes, or a scalar. This is to keep
+  the output consistent and as conceptually close as possible to the
+  original NumPy array.
 - The output of
   [`read_npz()`](https://hugogruson.fr/grumpy/reference/read_npz.md) is
   always a named list of arrays, even if the `.npz` file contains only
@@ -75,8 +75,8 @@ improvement.
       # A tibble: 2 × 6
         expression      min   median `itr/sec` mem_alloc `gc/sec`
         <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-      1 reticulate    845µs    1.1ms      708.    7.63MB     174.
-      2 grumpy          2ms   2.28ms      433.   15.51MB     346.
+      1 reticulate 803.63µs 981.72µs      823.    7.63MB     202.
+      2 grumpy       2.08ms   2.55ms      243.   15.51MB     194.
 
   ``` r
 
@@ -97,8 +97,8 @@ improvement.
       # A tibble: 2 × 6
         expression      min   median `itr/sec` mem_alloc `gc/sec`
         <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-      1 reticulate    801µs   1.03ms      821.    7.63MB     177.
-      2 grumpy        388µs 488.08µs     1690.    7.64MB     361.
+      1 reticulate    774µs   1.07ms      842.    7.63MB     181.
+      2 grumpy        375µs 476.45µs     1597.    7.64MB     341.
 
 - Reading data with [reticulate](https://rstudio.github.io/reticulate/)
   requires a Python installation and additional python packages, which

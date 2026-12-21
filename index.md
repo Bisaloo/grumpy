@@ -9,12 +9,15 @@ candidates for using the
 [reticulate](https://rstudio.github.io/reticulate/) package to read them
 into R. However, using a Python package in R through
 [reticulate](https://rstudio.github.io/reticulate/) comes with downsides
-in terms of: - performance, since the data needs to be copied across
-languages / sessions - flexibility, since reticulate makes opinionated
-choices to work out of the box for most use cases - robustness, since
-packages depending on reticulate need to risk breaking changes in the
-python packages they now depend on, or need to provide an environment
-via `{basilisk}`.
+in terms of:
+
+- performance, since the data needs to be copied across languages /
+  sessions
+- flexibility, since reticulate makes opinionated choices to work out of
+  the box for most use cases
+- robustness, since packages depending on reticulate need to risk
+  breaking changes in the python packages they now depend on, or need to
+  provide an environment via `{basilisk}`.
 
 [grumpy](https://hugogruson.fr/grumpy/), on the other hand, is a pure R
 package with no dependency and is performant, flexible. Overall, it is

@@ -60,9 +60,9 @@
 <dt id="arg-lazy">lazy<a class="anchor" aria-label="anchor" href="#arg-lazy"></a></dt>
 <dd><p>If <code>TRUE</code>, and <code>file</code> is a path (not a connection), the data
 payload is memory-mapped rather than read into memory upfront via
-<code><a href="https://rdrr.io/r/base/readBin.html" class="external-link">readBin()</a></code>. This limits the number of copies in memory when the npy file
-contains types native to R. Requires a POSIX platform; ignored (with a
-warning) otherwise. Defaults to <code>FALSE</code>.</p></dd>
+<code><a href="https://rdrr.io/r/base/readBin.html" class="external-link">readBin()</a></code>. This limits the number of copies in memory when reading (see
+details). Requires a POSIX platform. Ignored (with a warning) otherwise.
+Defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -71,8 +71,18 @@ warning) otherwise. Defaults to <code>FALSE</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An array containing the data from the <code>.npy</code> file</p>
+    <p>An array or scalar containing the data from the <code>.npy</code> file</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>When <code>lazy = TRUE</code>:</p><ul><li><p>if the <code>.npy</code> file contains types native to R (i.e., <code>int32</code>, <code>float64</code>),
+no extra copy is needed and the payload is directly read as an R vector,
+meaning that peak memory matches approximately the final object size.</p></li>
+<li><p>if the <code>.npy</code> file contains types without a native representation in R, a
+conversion to a native type is still transiently required in the C code,
+and peak memory is still higher than the final object size, but lower than
+with <code>lazy = FALSE</code>.</p></li>
+</ul></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
