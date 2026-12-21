@@ -3,10 +3,21 @@
 #' @param file Path to the `.npy` file
 #' @param lazy If `TRUE`, and `file` is a path (not a connection), the data
 #'   payload is memory-mapped rather than read into memory upfront via
-#'   [readBin()]. This limits the number of copies in memory when the npy file
-#'   contains types native to R. Requires a POSIX platform; ignored (with a
-#'   warning) otherwise. Defaults to `FALSE`.
+#'   [readBin()]. This limits the number of copies in memory when reading (see
+#'   details). Requires a POSIX platform. Ignored (with a warning) otherwise.
+#'   Defaults to `FALSE`.
 #' @param ... Ignored. Reserved for future use.
+#'
+#' @details
+#' When `lazy = TRUE`:
+#' - if the `.npy` file contains types native to R (i.e., `int32`, `float64`),
+#'   no extra copy is needed and the payload is directly read as an R vector,
+#'   meaning that peak memory matches approximately the final object size.
+#' - if the `.npy` file contains types without a native representation in R, a
+#'   conversion to a native type is still transiently required in the C code,
+#'   and peak memory is still higher than the final object size, but lower than
+#'   with `lazy = FALSE`.
+#'
 #'
 #' @returns An array or scalar containing the data from the `.npy` file
 #'
