@@ -12,12 +12,13 @@
 py_split_top_level <- function(x) {
   # (?x) allows comments and whitespace. `(*SKIP)(*FAIL)` makes the regex
   # consume nested groups without matching them, so only the remaining
-  # (top-level) commas act as separators.
+  # (top-level) commas act as separators. Possessive quantifiers avoid
+  # backtracking through a group once its closing delimiter has been found.
   sep <- r"((?x)
-    (?<nested>                           # a balanced group, recursively
-      \( (?: [^()\[\]] | (?&nested) )* \)  # ( ... )
+    (?<nested>                             # a balanced group, recursively
+      \( (?: [^()\[\]]++ | (?&nested) )*+ \)  # ( ... )
       |
-      \[ (?: [^()\[\]] | (?&nested) )* \]  # [ ... ]
+      \[ (?: [^()\[\]]++ | (?&nested) )*+ \]  # [ ... ]
     )
     (*SKIP)(*FAIL)                       # skip over it
     |
